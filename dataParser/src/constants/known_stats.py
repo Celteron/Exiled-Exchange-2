@@ -102,6 +102,8 @@ TRADE_INVERTED: set[int] = {
     CHARM_CHARGES_USED,
     # MANA_COST_OF_SKILLS, # Already flipped in descriptions
     IGNITE_EFFECT_ON_YOU,
+    CHILL_ON_YOU,
+    SHOCK_ON_YOU,
 }
 
 VALUE_TO_DESCRIPTION_ID: dict[int, str] = {
