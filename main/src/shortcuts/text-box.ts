@@ -13,8 +13,7 @@ const AUTO_CLEAR = [
   "/", // Command
 ];
 
-// Under Proton the chat box gets focus some time after Enter, keys sent in
-// the same tick can reach the game instead of the chat (#1061)
+// proton focuses chat late
 const LINUX_CHAT_FOCUS_DELAY = 150;
 
 export function typeInChat(
@@ -59,8 +58,7 @@ export function typeInChat(
       if (!send) return;
 
       uIOhook.keyTap(Key.Enter);
-      // a command can change the zone, under Proton the chat restore
-      // then lands on the loading screen and leaves chat open (#1061)
+      // cmd might change zone, dont reopen chat
       if (isLinux && text.startsWith("/")) return;
       // restore the last chat
       uIOhook.keyTap(Key.Enter);

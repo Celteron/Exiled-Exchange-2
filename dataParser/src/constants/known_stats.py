@@ -183,7 +183,6 @@ ALWAYS_POSITIVE: set[int] = {
     ABYSSAL_WASTING_TO_COLD_RES,
     ABYSSAL_WASTING_TO_FIRE_RES,
     ABYSSAL_WASTING_TO_LIGHTNING_RES,
-    # negative rolls show their sign in game (#1013)
     DEFLECTED_DAMAGE_PREVENTED,
 }
 
