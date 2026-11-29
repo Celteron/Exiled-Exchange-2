@@ -1,6 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { setupTests } from "../vitest.setup";
-import { __testExports, init, STAT_BY_REF_V2 } from "@/assets/data";
+import {
+  __testExports,
+  init,
+  resolveFirstStatRef,
+  STAT_BY_REF_V2,
+} from "@/assets/data";
 
 describe("augmentsToLookup", () => {
   setupTests();
@@ -56,4 +61,23 @@ describe("augmentsToLookup", () => {
       STAT_BY_REF_V2("On Corruption, Item gains two Enchantments"),
     ).toBeTruthy();
   });
+});
+
+// The trade site lists these stats with "reduced" text, so a "30% reduced"
+// roll must be searched as min 30 instead of max -30 (#1008)
+describe("trade inverted stats", () => {
+  it.each(["en", "de", "ru", "ko"])(
+    "%s: reduced ailment effect on you is inverted for trade",
+    async (lang) => {
+      setupTests();
+      await init(lang);
+      for (const ref of [
+        "#% reduced Magnitude of Ignite on you",
+        "#% reduced Effect of Chill on you",
+        "#% reduced effect of Shock on you",
+      ]) {
+        expect(resolveFirstStatRef(ref).trade.inverted, ref).toBe(true);
+      }
+    },
+  );
 });
