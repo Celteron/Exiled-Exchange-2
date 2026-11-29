@@ -5,7 +5,6 @@ import { parseClipboard } from "@/parser";
 import { initUiModFilters } from "@/web/price-check/filters/create-stat-filters";
 import { __testExports } from "@/web/price-check/trade/pathofexile-trade";
 
-// item texts from the issues
 const BRONZEBEARD = `Item Class: Helmets
 Rarity: Unique
 Bronzebeard
@@ -77,7 +76,6 @@ describe("trade values of unique mods with negative or reduced rolls", () => {
     await init("en");
   });
 
-  // the trade site lists these as "#% reduced ... on you" (#1008)
   it.each([
     ["#% reduced Magnitude of Ignite on you", 44],
     ["#% reduced Effect of Chill on you", 47],
@@ -86,8 +84,6 @@ describe("trade values of unique mods with negative or reduced rolls", () => {
     expect(tradeRange(BRONZEBEARD, ref)).toEqual({ min: value });
   });
 
-  // the game shows the negative roll with its sign, the trade site
-  // lists it as "Prevent #% of Damage from Deflected Hits" (#1013)
   it("Atziri's Step: searches the negative Deflection roll as negative", () => {
     expect(
       tradeRange(ATZIRIS_STEP, "Prevent #% of Damage from Deflected Hits"),

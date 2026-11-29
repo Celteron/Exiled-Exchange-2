@@ -63,8 +63,6 @@ describe("augmentsToLookup", () => {
   });
 });
 
-// The trade site lists these stats with "reduced" text, so a "30% reduced"
-// roll must be searched as min 30 instead of max -30 (#1008)
 describe("trade inverted stats", () => {
   it.each(["en", "de", "ru", "ko"])(
     "%s: reduced ailment effect on you is inverted for trade",
