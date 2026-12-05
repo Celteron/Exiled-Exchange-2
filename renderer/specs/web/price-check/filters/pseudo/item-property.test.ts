@@ -1,12 +1,13 @@
 import { ParsedItem } from "@/parser/ParsedItem";
 import { describe, expect, it } from "vitest";
 import { createTestItem, makeCalcStat } from "@specs/helper";
-import { ItemCategory } from "@/parser";
+import { ItemCategory, ItemRarity } from "@/parser";
 import { filterItemProp } from "@/web/price-check/filters/pseudo/item-property";
 import { FiltersCreationContext } from "@/web/price-check/filters/create-stat-filters";
 import { StatFilter } from "@/web/price-check/filters/interfaces";
 import { setupTests } from "@specs/vitest.setup";
 import { init } from "@/assets/data";
+import { RareMapFakeAllProps } from "@specs/Parser/items";
 
 describe("Weapon prop tests", () => {
   beforeEach(async () => {
@@ -115,5 +116,44 @@ describe("Weapon prop tests", () => {
 
     expect(ctx.filters).toHaveLength(1);
     expect(ctx.filters[0].roll?.value).toBe(1.35);
+  });
+});
+
+describe("Map prop tests", () => {
+  beforeEach(async () => {
+    setupTests();
+    await init("en");
+  });
+
+  it("should apply search range to waystone props", () => {
+    const item: ParsedItem = {
+      ...RareMapFakeAllProps,
+      rarity: ItemRarity.Rare,
+      mapRevives: 3,
+      mapGold: 50,
+    };
+
+    const ctx: FiltersCreationContext = {
+      item,
+      searchInRange: 10,
+      filters: [],
+      statsByType: [],
+    };
+    filterItemProp(ctx);
+
+    const mins = Object.fromEntries(
+      ctx.filters.map((f) => [f.statRef, f.roll?.default.min]),
+    );
+    expect(mins).toEqual({
+      "Revives Available: #": 3,
+      "Monster Pack Size: #": 18,
+      "Magic Monsters: #": 27,
+      "Rare Monsters: #": 63,
+      "Waystone Drop Chance: #%": 81,
+      "Map Item Rarity: #%": 15,
+      "Gold Found: #%": 45,
+      "Monster Rarity: #%": 28,
+      "Monster Effectiveness: #%": 40,
+    });
   });
 });
