@@ -41,6 +41,7 @@ export interface ItemFilters {
   itemEditorSelection?: { disabled: boolean; editing: boolean; value: string };
   corrupted?: {
     value: boolean;
+    twice: boolean;
     exact?: boolean;
   };
   fractured?: {
@@ -92,8 +93,8 @@ export interface ItemFilters {
     offline: boolean;
     onlineInLeague: boolean;
     listingType: "any" | "online" | "securable" | "available" | "onlineleague";
-    listed: string | undefined;
-    currency: string | undefined;
+    listed: string | null;
+    currency: string | null;
     league: string;
     collapseListings: "api" | "app";
   };

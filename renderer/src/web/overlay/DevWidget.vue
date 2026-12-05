@@ -13,7 +13,7 @@
       class="w-fit h-fit"
     />
   </div> -->
-  <div v-if="isDev" class="bg-purple-900 w-fit h-fit">
+  <div v-if="isDev" class="h-fit w-fit bg-purple-900">
     <item-editor-v2 :item="item" :filters="itemFilters" :stats="itemStats" />
   </div>
 </template>
@@ -145,11 +145,10 @@ export default defineComponent({
         augmentSockets: {
           empty: 2,
           current: 0,
-          available: 2,
           normal: 2,
+          available: 2,
           augments: [null, null],
         },
-        isCorrupted: false,
         isUnidentified: false,
         statsByType: [],
         newMods: [],
@@ -180,7 +179,7 @@ export default defineComponent({
           activateStockFilter: true,
           searchStatRange: 10,
           useEn: true,
-          currency: undefined,
+          currency: null,
           listingType: undefined,
           defaultAllSelected: false,
         });
